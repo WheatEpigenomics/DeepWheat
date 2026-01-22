@@ -26,5 +26,5 @@ TPMCalculator -g ./AK58.gtf -b sample.sort.bam
 basenji_sad.py -f ./AK58.fa -o sad_out --rc -t ./ATAC.target.txt --shift "1,0,-1" --ti "0,1" ../data/atac_params-NM.json ./ATAC_train_models/model_best.h5 ./test.vcf
 basenji_sad_table.py ./sad_out/sad.h5
 #06 Saturation mutagenesis 
-basenji_sat_bed.py -f ./AK58.fa -l 200 -d 100 -u 100 -o sat-mut --plots --rc -t ../data/ATAC.target.txt ../data/atac_params-NM.json ./ATAC_train_models/model_best.h5 ./test.bed
+basenji_sat_bed.py -f ./AK58.fa -l 200 -d 100 -u 100 -o sat-mut  --rc -t ../data/ATAC.target.txt ../data/atac_params-NM.json ./ATAC_train_models/model_best.h5 ./test.bed
 basenji_sat_plot.py ./sat-mut/scores.h5
