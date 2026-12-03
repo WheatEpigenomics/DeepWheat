@@ -1,23 +1,6 @@
 
 #!/usr/bin/env python3
-"""Predict DeepEXP log1p(TPM) and write integrated-gradient CSVs and PDFs.
 
-Prepare one fixed scaler per organ from raw reference features:
-  python deepwheat_predict_ig.py fit-scaler --epi ref/spike.epi.tsv \
-      --genes ref/spike.genes.txt --out scalers/spike.scaler.npz
-For published weights use the original run's merged seq/epi/TPM gene list.
-For newly trained weights use the exact training IDs used to fit its scaler.
-The reference TSV must retain the training track order. The scaler records it.
-
-Predict with the original command-line arguments plus --scaler_dir scalers.
-Alternatively, for the original measurements only, pass --h5_dir original.
-That directory holds <prefix>.epi.h5 (normalized dataset_1, before cropping)
-and <prefix>.genes.txt (one ID per HDF5 row, in its original order).
-The training filenames <prefix>_epi.h5 and <prefix>_gene_list.txt also work.
-In HDF5 mode --epi_dir supplies the original <prefix>.epi.tsv track header.
-Seed inputs may use the shorter prefixes e5.seed, e7.seed and e9.seed.
-Outputs always use the canonical prefixes 5-DAP-seed, 7-DAP-seed and 9-DAP-seed.
-"""
 from __future__ import annotations
 
 import argparse
